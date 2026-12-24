@@ -1,0 +1,34 @@
+version: "1.0"
+default_decision: "BLOCK"
+
+classifications:
+  PUBLIC: 0
+  INTERNAL: 1
+  FINANCIAL_CONFIDENTIAL: 2
+  PHI_RESTRICTED: 3
+
+roles:
+  external_contractor:
+    max_classification: "INTERNAL"
+    allow_redacted_egress: false
+    blocked_categories: ["SSN", "MRN", "CREDIT_CARD", "ACCOUNT_NO", "EMAIL", "API_KEY"]
+    allowed_tiers: ["local_ollama"]
+
+  junior_analyst:
+    max_classification: "FINANCIAL_CONFIDENTIAL"
+    allow_redacted_egress: true
+    blocked_categories: ["SSN", "MRN", "API_KEY"]
+    allowed_tiers: ["groq_fast", "local_ollama"]
+
+  clinician:
+    max_classification: "PHI_RESTRICTED"
+    allow_redacted_egress: true
+    blocked_categories: ["API_KEY"]
+    allowed_tiers: ["groq_fast", "gemini_pro", "local_ollama"]
+
+  compliance_officer:
+    max_classification: "PHI_RESTRICTED"
+    allow_redacted_egress: true
+    blocked_categories: ["API_KEY"]
+    allowed_tiers: ["groq_fast", "gemini_pro", "local_ollama"]
+

@@ -1,0 +1,13 @@
+.venv/
+.env
+data/
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/audit.db
+data/test_ledger.db
